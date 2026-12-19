@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تست کشف وایب موزیک‌ویدئو AI | Mr18AiStudio (@mr18.aistudio)</title>
+
+  <!-- Google Fonts: Vazirmatn (Persian) + Orbitron & Space Grotesk (English Brand Accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@500;700&family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06070B',
+            cobalt: '#1A4BFF',
+            neonPink: '#FF3B8D',
+            neonGreen: '#19E652',
+            chromaCyan: '#00E5FF',
+            chromaRed: '#FF3B5C',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Obsidian Cinema Styles */
+    html, body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #06070B;
+      color: #F4F5F8;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle Cinema Film-Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.04;
+      background-image:
+        repeating-radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.7) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0px, rgba(255, 255, 255, 0.1) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* Glassmorphism 3D Cube Surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.032);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-hud {
+      background: rgba(6, 7, 11, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Chromatic Aberration (RGB Split) Typography & Emblem */
+    .chroma-title {
+      text-shadow:
+        -2.5px 0 10px rgba(0, 229, 255, 0.65),
+        2.5px 0 10px rgba(255, 59, 92, 0.65),
+        0 0 28px rgba(26, 75, 255, 0.35);
+    }
+
+    .prism-glow {
+      filter:
+        drop-shadow(-3px 0 12px rgba(0, 229, 255, 0.45))
+        drop-shadow(3px 0 12px rgba(255, 59, 92, 0.45));
+    }
+
+    /* Interactive Option Cards */
+    .quiz-opt {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quiz-opt:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(26, 75, 255, 0.55);
+      box-shadow: 0 0 18px rgba(26, 75, 255, 0.16);
+    }
+
+    .quiz-opt:active {
+      transform: scale(0.985);
+    }
+
+    /* Selected State: Neon Cobalt / Pink / Green Glow */
+    .quiz-opt[data-selected="true"] {
+      background: linear-gradient(135deg, rgba(26, 75, 255, 0.2) 0%, rgba(255, 59, 141, 0.18) 65%, rgba(25, 230, 82, 0.14) 100%);
+      border-color: #19E652;
+      box-shadow:
+        -2px 0 16px rgba(26, 75, 255, 0.3),
+        2px 0 16px rgba(255, 59, 141, 0.28),
+        0 0 14px rgba(25, 230, 82, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .quiz-opt[data-selected="true"] .opt-check {
+      background-color: #19E652;
+      border-color: #19E652;
+      color: #06070B;
+      box-shadow: 0 0 12px rgba(25, 230, 82, 0.7);
+    }
+
+    .quiz-opt[data-selected="true"] .opt-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Dark Studio Inputs */
+    .studio-input {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .studio-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: #00E5FF;
+      box-shadow: -2px 0 14px rgba(0, 229, 255, 0.25), 2px 0 14px rgba(255, 59, 141, 0.2);
+    }
+
+    /* Primary Brand CTA Button */
+    .brand-cta {
+      background: linear-gradient(135deg, #1A4BFF 0%, #FF3B8D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow:
+        -4px 0 24px rgba(26, 75, 255, 0.45),
+        4px 0 24px rgba(255, 59, 141, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .brand-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow:
+        -6px 0 32px rgba(26, 75, 255, 0.6),
+        6px 0 32px rgba(255, 59, 141, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .brand-cta:active {
+      transform: translateY(1px);
+    }
+
+    /* Step Transition Animation */
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .step-anim {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* XP Bump Animation */
+    @keyframes xpPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .xp-pop {
+      animation: xpPop 0.32s ease;
+    }
+
+    /* Spin Animation for Loading Prism */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 2.4s linear infinite;
+    }
+
+    /* Toast Pop Animation */
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.95); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .toast-anim {
+      animation: toastIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Print / PDF Export Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .film-grain,
+      #ambient-glows,
+      #quiz-hud,
+      #screen-intro,
+      #screen-quiz,
+      #screen-loading,
+      #toast-container,
+      .no-print {
+        display: none !important;
+      }
+      #screen-result {
+        display: block !important;
+      }
+      #full-brief-card {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #333333 !important;
+        box-shadow: none !important;
+      }
+      #brief-text-preview {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-neonPink/30 selection:text-white">
+
+  <!-- Ambient Cinema Glows (Cobalt Blue, Neon Pink, Neon Green) -->
+  <div id="ambient-glows" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-cobalt/20 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-28 h-[28rem] w-[28rem] rounded-full bg-neonPink/15 blur-[140px]"></div>
+    <div class="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-neonGreen/10 blur-[130px]"></div>
+  </div>
+
+  <!-- Subtle Film-Grain Overlay -->
+  <div class="film-grain"></div>
+
+  <!-- ==================== STICKY GAMIFIED HUD (During Quiz) ==================== -->
+  <header id="quiz-hud" class="hidden glass-hud sticky top-0 z-40">
+    <div class="mx-auto max-w-2xl px-4 py-3 sm:px-6">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-0.5 font-orbitron text-[10px] font-bold tracking-wider text-white" dir="ltr">
+            <span class="h-1.5 w-1.5 rounded-full bg-neonGreen animate-pulse"></span>
+            STUDIO 18
+          </span>
+          <span id="hud-step-text" class="text-xs sm:text-sm font-extrabold text-white/95">
+            سوال ۱ از ۱۵
+          </span>
+        </div>
+
+        <!-- Animated XP Counter -->
+        <div id="xp-pill" class="inline-flex items-center gap-1.5 rounded-full border border-neonGreen/40 bg-neonGreen/10 px-3 py-0.5 font-grotesk text-xs font-bold text-neonGreen shadow-[0_0_12px_rgba(25,230,82,0.2)]" dir="ltr">
+          <span>⚡</span>
+          <span id="xp-value">0 XP</span>
+        </div>
+      </div>
+
+      <!-- Live Gradient Progress Track (Cobalt -> Neon Pink -> Neon Green) -->
+      <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+        <div
+          id="hud-progress-bar"
+          class="h-full rounded-full transition-all duration-300 ease-out"
+          style="width: 6%; background: linear-gradient(90deg, #1A4BFF 0%, #FF3B8D 55%, #19E652 100%); box-shadow: 0 0 14px rgba(255,59,141,0.55);"
+        ></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 sm:px-6">
+
+    <!-- ==================== 1. WELCOME SCREEN ==================== -->
+    <section id="screen-intro" class="w-full max-w-xl text-center step-anim">
+      <div class="glass-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+
+        <!-- Custom Circular Glass/Prism "18" SVG Emblem with Neon Green Slash & Chromatic Split -->
+        <div class="mx-auto mb-5 flex items-center justify-center">
+          <svg class="h-32 w-32 sm:h-36 sm:w-36 prism-glow" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="orbGlass" x1="20" y1="20" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1A4BFF" stop-opacity="0.22"/>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#FF3B8D" stop-opacity="0.22"/>
+              </linearGradient>
+              <linearGradient id="ringPrism" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="50%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#FF3B8D"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer Glass Circle -->
+            <circle cx="90" cy="90" r="74" fill="url(#orbGlass)" stroke="url(#ringPrism)" stroke-width="2.5"/>
+            <!-- Chromatic Offset Rings -->
+            <circle cx="88" cy="90" r="62" stroke="#00E5FF" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="140 24"/>
+            <circle cx="92" cy="90" r="62" stroke="#FF3B5C" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="140 24"/>
+            <circle cx="90" cy="90" r="62" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" stroke-dasharray="140 24"/>
+
+            <!-- Bold "18" with RGB Aberration -->
+            <text x="87.5" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#00E5FF" fill-opacity="0.7" letter-spacing="-2">18</text>
+            <text x="92.5" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#FF3B5C" fill-opacity="0.7" letter-spacing="-2">18</text>
+            <text x="90" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#FFFFFF" letter-spacing="-2">18</text>
+
+            <!-- Signature Neon Green Diagonal Slash -->
+            <line x1="46" y1="126" x2="134" y2="54" stroke="#06070B" stroke-width="9" stroke-linecap="round"/>
+            <line x1="46" y1="126" x2="134" y2="54" stroke="#19E652" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Brand Title -->
+        <h1 class="font-orbitron text-3xl sm:text-5xl font-black tracking-tight text-white chroma-title mb-2" dir="ltr">
+          Mr18AiStudio
+        </h1>
+
+        <!-- Handle Pill -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1 font-grotesk text-xs font-bold text-white/90 mb-5" dir="ltr">
+          <span class="text-chromaCyan">@mr18.aistudio</span>
+          <span class="text-white/30">•</span>
+          <span class="text-neonPink">AI MUSIC VIDEO STUDIO</span>
+        </div>
+
+        <!-- Main Persian Headline -->
+        <h2 class="text-xl sm:text-2xl font-black text-white leading-snug mb-3">
+          کشف پرسونای موزیک‌ویدئوی AI تو + ثبت بریف حرفه‌ای 🎬
+        </h2>
+
+        <p class="text-xs sm:text-sm text-white/65 leading-relaxed mb-6">
+          با پاسخ به ۱۵ مرحله سریع، سبک بصری، اتمسفر و دنیای داستانی ترک خودت رو دقیق مشخص کن، کارت استوری اختصاصی پرسونات رو دانلود کن و بریف کامل رو برای شروع تولید بفرست.
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-7 text-[11px] sm:text-xs font-bold">
+          <span class="rounded-xl border border-cobalt/40 bg-cobalt/15 px-3 py-1.5 text-white">⚡ ۱۵ مرحله سریع</span>
+          <span class="rounded-xl border border-neonPink/40 bg-neonPink/15 px-3 py-1.5 text-white">⏱️ ۲ دقیقه</span>
+          <span class="rounded-xl border border-neonGreen/40 bg-neonGreen/15 px-3 py-1.5 text-neonGreen">📸 کارت استوری ۹:۱۶ + بریف کامل</span>
+        </div>
+
+        <!-- Start Button -->
+        <button
+          type="button"
+          id="btn-start"
+          class="brand-cta w-full rounded-2xl px-6 py-4 text-base sm:text-lg font-black text-white flex items-center justify-center gap-2"
+        >
+          <span>شروع تست وایب موزیک‌ویدئو 🚀</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STEP-BY-STEP QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden w-full max-w-2xl">
+      <div id="question-card" class="glass-card rounded-3xl p-5 sm:p-7 step-anim">
+        <!-- Dynamic Question Content Injected Here -->
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="btn-prev"
+          class="rounded-2xl border border-white/15 bg-white/5 px-5 py-3.5 text-sm font-bold text-white/85 hover:bg-white/10 transition-all disabled:opacity-35 disabled:pointer-events-none"
+        >
+          → قبلی
+        </button>
+
+        <button
+          type="button"
+          id="btn-next"
+          class="brand-cta flex-1 rounded-2xl px-6 py-3.5 text-sm sm:text-base font-extrabold text-white flex items-center justify-center gap-2"
+        >
+          <span id="btn-next-label">سوال بعدی ←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ANALYZING SCREEN ==================== -->
+    <section id="screen-loading" class="hidden w-full max-w-md text-center">
+      <div class="glass-card rounded-3xl p-8">
+        <div class="mx-auto mb-5 flex items-center justify-center">
+          <svg class="h-24 w-24 spin-slow prism-glow" viewBox="0 0 180 180" fill="none">
+            <circle cx="90" cy="90" r="68" stroke="#1A4BFF" stroke-width="4" stroke-dasharray="90 30"/>
+            <circle cx="90" cy="90" r="54" stroke="#FF3B8D" stroke-width="3" stroke-dasharray="60 30"/>
+            <circle cx="90" cy="90" r="40" stroke="#19E652" stroke-width="3" stroke-dasharray="40 20"/>
+          </svg>
+        </div>
+        <h3 class="text-lg sm:text-xl font-black text-white mb-2">
+          در حال آنالیز وایب موزیک‌ویدئو و ساخت کارت...
+        </h3>
+        <p class="text-xs text-white/60 mb-5">
+          استودیو Mr18AiStudio در حال محاسبه پرسونای کارگردانی و پالت بصری ترک شماست ⚡
+        </p>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div id="loading-bar" class="h-full rounded-full transition-all duration-1000 ease-out" style="width: 10%; background: linear-gradient(90deg, #1A4BFF, #FF3B8D, #19E652);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RESULT & STORY CARD SCREEN ==================== -->
+    <section id="screen-result" class="hidden w-full max-w-2xl space-y-6 step-anim">
+
+      <!-- Result Banner -->
+      <div class="glass-card rounded-2xl p-5 text-center border border-neonGreen/35 no-print">
+        <span class="inline-block rounded-full border border-neonGreen/40 bg-neonGreen/15 px-3 py-0.5 font-grotesk text-[11px] font-bold tracking-widest text-neonGreen mb-2" dir="ltr">
+          DIRECTOR BRIEF COMPLETE • 1500 XP ⚡
+        </span>
+        <h2 class="text-lg sm:text-2xl font-black text-white mb-1">
+          پرسونای کارگردانی و کارت استوری تو آماده شد!
+        </h2>
+        <p class="text-xs sm:text-sm text-white/65">
+          کارت استوری ۹:۱۶ رو دانلود کن و بریف کامل ۱۵ سوالی رو برای دایرکت یا تلگرام کپی کن.
+        </p>
+      </div>
+
+      <!-- LIVE 9:16 INSTAGRAM STORY CARD PREVIEW -->
+      <div class="flex justify-center no-print">
+        <div
+          id="story-card-preview"
+          class="relative w-full max-w-[360px] aspect-[9/16] rounded-3xl overflow-hidden border border-white/20 p-5 flex flex-col justify-between shadow-[0_25px_70px_rgba(0,0,0,0.85)]"
+          style="background: radial-gradient(circle at 15% 15%, rgba(26,75,255,0.38), transparent 48%), radial-gradient(circle at 85% 45%, rgba(255,59,141,0.32), transparent 50%), radial-gradient(circle at 50% 92%, rgba(25,230,82,0.22), transparent 45%), #06070B;"
+        >
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 font-orbitron text-[9px] font-bold tracking-widest text-neonGreen" dir="ltr">
+              AI MUSIC VIDEO
+            </span>
+            <div class="flex items-center gap-1.5" dir="ltr">
+              <span class="font-orbitron text-xs font-black text-white chroma-title">Mr18AiStudio</span>
+            </div>
+          </div>
+
+          <!-- Center Mini Prism 18 + Artist Info -->
+          <div class="text-center my-1">
+            <div class="mx-auto mb-2 flex items-center justify-center">
+              <svg class="h-16 w-16 prism-glow" viewBox="0 0 180 180" fill="none">
+                <circle cx="90" cy="90" r="68" fill="rgba(255,255,255,0.05)" stroke="#FFFFFF" stroke-width="3"/>
+                <text x="88" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#00E5FF" fill-opacity="0.7">18</text>
+                <text x="92" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#FF3B5C" fill-opacity="0.7">18</text>
+                <text x="90" y="109" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="54" fill="#FFFFFF">18</text>
+                <line x1="48" y1="124" x2="132" y2="56" stroke="#19E652" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div id="card-artist-name" class="text-lg font-black text-white leading-tight">—</div>
+            <div id="card-artist-ig" class="font-grotesk text-xs font-bold text-chromaCyan mt-0.5" dir="ltr">@username</div>
+          </div>
+
+          <!-- Persona Glass Box -->
+          <div class="rounded-2xl border border-white/20 bg-white/[0.06] backdrop-blur-md p-3.5 text-center">
+            <div id="card-persona-en" class="inline-block rounded-full bg-gradient-to-r from-cobalt to-neonPink px-3 py-0.5 font-orbitron text-[10px] font-bold tracking-widest text-white mb-1.5" dir="ltr">
+              CYBER VISIONARY
+            </div>
+            <h3 id="card-persona-fa" class="text-xl font-black text-white mb-1">معمار سایبر و آینده</h3>
+            <p id="card-persona-desc" class="text-[11px] text-white/80 leading-relaxed">توضیحات پرسونا</p>
+          </div>
+
+          <!-- 3 Dynamic Vibe Bars -->
+          <div class="rounded-2xl border border-white/15 bg-black/45 p-3 space-y-2">
+            <div>
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-white/85">انرژی و آدرنالین</span>
+                <span id="stat-v1" class="font-grotesk text-neonPink">92%</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="stat-b1" class="h-full rounded-full bg-neonPink" style="width: 92%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-white/85">تاریکی و کاریزما</span>
+                <span id="stat-v2" class="font-grotesk text-cobalt">89%</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="stat-b2" class="h-full rounded-full bg-cobalt" style="width: 89%;"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-bold mb-1">
+                <span class="text-white/85">خلاقیت سوررئال</span>
+                <span id="stat-v3" class="font-grotesk text-neonGreen">94%</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="stat-b3" class="h-full rounded-full bg-neonGreen" style="width: 94%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Style, Mood & Location Tags -->
+          <div class="rounded-2xl border border-white/15 bg-white/[0.04] p-2.5">
+            <div class="text-[10px] font-bold text-white/55 mb-1.5">تگ‌های سبک، مود و لوکیشن:</div>
+            <div id="card-tags" class="flex flex-wrap gap-1.5">
+              <!-- Tags injected -->
+            </div>
+          </div>
+
+          <!-- Footer Branding -->
+          <div class="rounded-xl border border-white/15 bg-black/60 py-2 px-3 text-center font-grotesk text-[10px] font-bold tracking-[0.18em] text-white/90" dir="ltr">
+            MR18AISTUDIO • <span class="text-neonGreen">@mr18.aistudio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="space-y-3 no-print">
+        <button
+          type="button"
+          id="btn-download-png"
+          class="brand-cta w-full rounded-2xl px-6 py-4 text-sm sm:text-base font-black text-white flex items-center justify-center gap-2"
+        >
+          <span>📸 دانلود کارت استوری باکیفیت PNG (1080×1920)</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-copy-brief"
+          class="w-full rounded-2xl border border-neonGreen/60 bg-neonGreen/15 px-6 py-4 text-sm sm:text-base font-black text-neonGreen hover:bg-neonGreen/25 transition-all flex items-center justify-center gap-2"
+        >
+          <span>📋 کپی بریف کامل ۱۵ سوالی برای دایرکت / تلگرام</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            id="btn-print-pdf"
+            class="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs sm:text-sm font-bold text-white/90 hover:bg-white/10 transition-all"
+          >
+            🖨️ چاپ / ذخیره PDF
+          </button>
+          <button
+            type="button"
+            id="btn-restart"
+            class="rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-xs sm:text-sm font-bold text-white/80 hover:bg-white/10 hover:text-white transition-all"
+          >
+            🔄 شروع مجدد تست
+          </button>
+        </div>
+      </div>
+
+      <!-- FULL 15-QUESTION BRIEF SUMMARY BOX -->
+      <div id="full-brief-card" class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-white">خلاصه کامل بریف ۱۵ سوالی</h3>
+          <span class="font-grotesk text-[10px] font-bold tracking-widest text-chromaCyan" dir="ltr">READY FOR PRODUCTION</span>
+        </div>
+        <pre id="brief-text-preview" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-sm leading-7 text-white/90"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden High-Resolution Canvas (1080x1920) for PNG Story Card Export -->
+  <canvas id="export-canvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 w-[90%] max-w-sm">
+    <div class="toast-anim rounded-full border border-neonGreen/50 bg-obsidian/95 px-5 py-3 text-center text-xs sm:text-sm font-bold text-white shadow-[-4px_0_20px_rgba(26,75,255,0.4),4px_0_20px_rgba(255,59,141,0.4)]">
+      <span id="toast-msg">بریف با موفقیت کپی شد ✅</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Helper: Convert digits to Persian
+      function toFa(num) {
+        const fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, (d) => fa[d]);
+      }
+
+      // Helper: Escape HTML
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/"/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // Color Palettes for Q7
+      const PALETTES = [
+        { name: 'مشکی و قرمز نئونی', colors: ['#06070B', '#FF1E42', '#990F24'] },
+        { name: 'آبی کوبالت و صورتی پاپ', colors: ['#1A4BFF', '#FF3B8D', '#FFFFFF'] },
+        { name: 'سبز اسیدی و دارک', colors: ['#06070B', '#19E652', '#0B3D1A'] },
+        { name: 'طلایی و مشکی لوکس', colors: ['#0A0A0C', '#E5A93C', '#FDE68A'] },
+        { name: 'سیاه‌وسفید پرکنتراست (Noir)', colors: ['#000000', '#6B7280', '#FFFFFF'] },
+        { name: 'سینمایی گرم و خاکی', colors: ['#3B2618', '#C28249', '#E6D5B8'] },
+        { name: 'سایبرپانک فیروزه‌ای/بنفش', colors: ['#00E5FF', '#7B2CBF', '#FF3B8D'] },
+        { name: 'به انتخاب کارگردان', colors: ['#1A4BFF', '#FF3B8D', '#19E652'] },
+      ];
+
+      // 5 Director Personas
+      const PERSONAS = {
+        underground: {
+          fa: 'سلطان آندرگراند',
+          en: 'UNDERGROUND KING',
+          desc: 'تاریک، خام و بی‌تعارف؛ دوربین روی دست، کوچه‌های خیس شب و انرژی خالص خیابانی.',
+        },
+        cyber: {
+          fa: 'معمار سایبر و آینده',
+          en: 'CYBER VISIONARY',
+          desc: 'سفر به آینده با نورهای نئونی، شهرهای سایبری، جلوه‌های علمی‌تخیلی و کات‌های دقیق.',
+        },
+        epic: {
+          fa: 'آیکون سینمای حماسی',
+          en: 'EPIC CINEMA ICON',
+          desc: 'قاب‌بندی‌های باشکوه و پرده‌عریض؛ حس فیلم‌های پرهزینه هالیوودی با اتمسفر سنگین و ماندگار.',
+        },
+        surreal: {
+          fa: 'خالق دنیای سوررئال',
+          en: 'SURREAL ARCHITECT',
+          desc: 'فراتر از قوانین فیزیک؛ ترنزیشن‌های جادویی، استعاره‌های عمیق بصری و دنیای رویایی.',
+        },
+        neon: {
+          fa: 'ستاره نئون و کلاب',
+          en: 'NEON VIBE STAR',
+          desc: 'پرانرژی، رنگی و وایرال؛ ترکیب لوکس‌گرایی، ریتم تند کلابی و جلوه‌های پاپ‌آرت مدرن.',
+        },
+      };
+
+      // Quiz Answers State (All 15 Questions)
+      const state = {
+        artistName: '',
+        instagramId: '',
+        trackName: '',
+        genres: [],
+        projectType: '',
+        visualStyles: [],
+        moods: [],
+        locations: [],
+        colorPalette: '',
+        artistPresence: '',
+        lipSync: '',
+        cameraRhythm: '',
+        aspectRatio: '',
+        audioStatus: '',
+        facePhotos: '',
+        deadline: '',
+        releaseDate: '',
+        ideaNotes: '',
+        fileDelivery: '',
+        collabConsent: '',
+      };
+
+      let currentStep = 0; // 0..14
+      let computedResult = null;
+
+      // DOM Elements
+      const hud = document.getElementById('quiz-hud');
+      const hudStepText = document.getElementById('hud-step-text');
+      const hudProgressBar = document.getElementById('hud-progress-bar');
+      const xpPill = document.getElementById('xp-pill');
+      const xpValue = document.getElementById('xp-value');
+
+      const screenIntro = document.getElementById('screen-intro');
+      const screenQuiz = document.getElementById('screen-quiz');
+      const screenLoading = document.getElementById('screen-loading');
+      const screenResult = document.getElementById('screen-result');
+      const questionCard = document.getElementById('question-card');
+
+      const btnStart = document.getElementById('btn-start');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnNextLabel = document.getElementById('btn-next-label');
+
+      const toastContainer = document.getElementById('toast-container');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastContainer.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastContainer.classList.add('hidden');
+        }, 2600);
+      }
+
+      // Update Top Gamified HUD
+      function updateHUD() {
+        const num = currentStep + 1;
+        hudStepText.textContent = `سوال ${toFa(num)} از ۱۵`;
+        hudProgressBar.style.width = `${Math.round((num / 15) * 100)}%`;
+
+        xpValue.textContent = `${currentStep * 100} XP`;
+        xpPill.classList.remove('xp-pop');
+        void xpPill.offsetWidth;
+        xpPill.classList.add('xp-pop');
+
+        btnPrev.disabled = currentStep === 0;
+        btnNextLabel.textContent = currentStep === 14 ? 'آنالیز و ساخت کارت استوری ⚡' : 'سوال بعدی ←';
+      }
+
+      // Checkmark Indicator HTML
+      function checkIndicator(isMulti) {
+        const radius = isMulti ? 'rounded-md' : 'rounded-full';
+        return `
+          <span class="opt-check flex h-5 w-5 shrink-0 items-center justify-center ${radius} border border-white/25 bg-white/5 transition-all">
+            <svg class="h-3 w-3 opacity-0 scale-75 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
+        `;
+      }
+
+      // Render Current Step (0..14)
+      function renderStep() {
+        updateHUD();
+        questionCard.classList.remove('step-anim');
+        void questionCard.offsetWidth;
+        questionCard.classList.add('step-anim');
+
+        let html = '';
+
+        switch (currentStep) {
+          case 0: // Q1: Artist Identity
+            html = `
+              <div class="mb-5">
+                <span class="inline-block rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">مرحله ۱ • هویت آرتیست</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱. اطلاعات آرتیست و نام ترک</h3>
+                <p class="text-xs text-white/55 mt-1">نام هنری و آیدی شما مستقیماً روی کارت استوری اختصاصی درج می‌شود.</p>
+              </div>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-white/80 mb-1.5">نام هنری آرتیست / گروه <span class="text-neonPink">*</span></label>
+                  <input type="text" id="inp-artist" value="${esc(state.artistName)}" placeholder="مثلاً: نام آرتیست یا بند"
+                    class="studio-input w-full rounded-xl px-4 py-3.5 text-sm font-semibold placeholder-white/30" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-white/80 mb-1.5">آیدی اینستاگرام <span class="text-neonPink">*</span></label>
+                  <div class="relative flex items-center" dir="ltr">
+                    <span class="pointer-events-none absolute left-4 font-grotesk text-base font-bold text-neonGreen">@</span>
+                    <input type="text" id="inp-ig" value="${esc(state.instagramId)}" placeholder="username"
+                      class="studio-input w-full rounded-xl pl-9 pr-4 py-3.5 font-grotesk text-sm font-semibold placeholder-white/30" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-white/80 mb-1.5">نام ترک (اختیاری)</label>
+                  <input type="text" id="inp-track" value="${esc(state.trackName)}" placeholder="مثلاً: شب‌های تهران"
+                    class="studio-input w-full rounded-xl px-4 py-3.5 text-sm font-semibold placeholder-white/30" />
+                </div>
+              </div>
+            `;
+            break;
+
+          case 1: // Q2: Music Genre (Multi-select)
+            html = `
+              <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white">سبک موسیقی</span>
+                  <span class="rounded-md border border-neonGreen/40 bg-neonGreen/10 px-2.5 py-0.5 text-[10px] font-bold text-neonGreen">چندانتخابی</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">۲. ژانر موزیک شما چیست؟</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${[
+                  '🎤 رپ و هیپ‌هاپ',
+                  '🔥 دریل / ترپ (Drill & Trap)',
+                  '💜 آراندبی / سول (R&B)',
+                  '✨ پاپ مدرن',
+                  '🎸 راک / متال',
+                  '⚡ الکترونیک / تکنو',
+                  '🌙 آلترناتیو / ایندی',
+                  '🌀 تلفیقی و تجربی',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-multi="genres" data-val="${v}" data-selected="${state.genres.includes(v)}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(true)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 2: // Q3: Project Type & Duration (Single-select)
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonPink/50 bg-neonPink/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">نوع خروجی</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۳. نوع پروژه و مدت‌زمان مورد نظر</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  'تیزر ریلز (۱۵ تا ۳۰ ثانیه)',
+                  'موزیک‌ویدئو کوتاه (۴۵ تا ۶۰ ثانیه)',
+                  'موزیک‌ویدئو کامل',
+                  'ویژوالایزر لوپ (اسپاتیفای / یوتیوب)',
+                  'کاور آرت + موشن کاور',
+                  'پکیج کامل (موزیک‌ویدئو + کاور آرت)',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="projectType" data-val="${v}" data-selected="${state.projectType === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 3: // Q4: Visual Style (12 Options - Multi-select)
+            html = `
+              <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="rounded-md border border-neonPink/50 bg-neonPink/20 px-2.5 py-0.5 text-[11px] font-bold text-white">سبک بصری • ۱۲ گزینه</span>
+                  <span class="rounded-md border border-neonGreen/40 bg-neonGreen/10 px-2.5 py-0.5 text-[10px] font-bold text-neonGreen">چندانتخابی</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">۴. سبک بصری و اجرای ویدئو</h3>
+                <p class="text-xs text-white/55 mt-1">می‌تونی یک یا چند سبک رو با هم ترکیب کنی تا دقیقاً دنیای کاراکترت ساخته بشه.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${[
+                  { e: '🎬', t: 'لایو اکشن سینمایی و رئال (Anti-AI)', s: 'کاملاً واقعی و فیلم‌برداری‌شده' },
+                  { e: '🚧', t: 'دارک و خیابانی خام (Raw Street)', s: 'حس مستند، گنگ و زیرزمینی' },
+                  { e: '🤖', t: 'سایبرپانک و فیوچریستیک (Sci-Fi)', s: 'نئون، تکنولوژی و دنیای آینده' },
+                  { e: '🌀', t: 'سوررئال و کانسپچوال', s: 'فراواقعی، استعاری و هنری' },
+                  { e: '🧊', t: 'انیمیشن سه‌بعدی استایلایزد / پینترلی (3D)', s: 'حس بازی‌های نسل جدید و آرکین' },
+                  { e: '⛩️', t: 'انیمه و مانگا (2D Anime)', s: 'خطوط تند و اکشن ژاپنی' },
+                  { e: '📼', t: 'ریترو، VHS و حس دهه ۹۰', s: 'بافت نوار قدیمی و نوستالژی' },
+                  { e: '🎨', t: 'گرافیتی، پاپ‌آرت و کمیک', s: 'رنگ‌های تند و کادرهای پوستری' },
+                  { e: '💎', t: 'استودیویی مینیمال و لوکس', s: 'تمیز، پرکنتراست و مجله‌ای' },
+                  { e: '🐉', t: 'فانتزی، اسطوره‌ای و افسانه‌ای', s: 'جادویی، حماسی و قصه‌گو' },
+                  { e: '✂️', t: 'استاپ‌موشن و کلاژ هنری', s: 'فریم‌به‌فریم، خاص و متفاوت' },
+                  { e: '⚡', t: 'ترکیبی (Mixed Media)', s: 'تلفیق رئال، گرافیک و انیمیشن' },
+                ].map((item) => `
+                  <button type="button" class="quiz-opt flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-right"
+                    data-multi="visualStyles" data-val="${item.t}" data-selected="${state.visualStyles.includes(item.t)}">
+                    <div class="flex items-start gap-2.5">
+                      <span class="text-lg leading-none mt-0.5">${item.e}</span>
+                      <div>
+                        <div class="text-xs font-extrabold text-white leading-snug">${item.t}</div>
+                        <div class="text-[10px] text-white/50 mt-0.5">${item.s}</div>
+                      </div>
+                    </div>
+                    ${checkIndicator(true)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 4: // Q5: Vibe & Mood (12 Options - Multi-select)
+            html = `
+              <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white">اتمسفر • ۱۲ گزینه</span>
+                  <span class="rounded-md border border-neonGreen/40 bg-neonGreen/10 px-2.5 py-0.5 text-[10px] font-bold text-neonGreen">چندانتخابی</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">۵. مود و اتمسفر کلی (Vibe &amp; Mood)</h3>
+                <p class="text-xs text-white/55 mt-1">حس‌وحالی که مخاطب باید موقع دیدن موزیک‌ویدئو تجربه کنه.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${[
+                  '🖤 دارک، سنگین و گنگ',
+                  '🔥 خشن، پرآدرنالین و تهاجمی (Aggressive)',
+                  '👑 حماسی، باشکوه و انگیزشی',
+                  '🌧️ احساسی، دراماتیک و ملانکولیک',
+                  '👁️ مرموز، هیپنوتیک و سایکدلیک',
+                  '🥂 لوکس، گلمور و پرزرق‌وبرق',
+                  '☁️ نوستالژیک و رویایی (Dreamy)',
+                  '🪩 پارتی، کلاب و پرانرژی',
+                  '⛓️ اعتراضی و زیرزمینی (Underground)',
+                  '🧊 مینیمال، سرد و خونسرد',
+                  '🎭 طنز، فان و کمدی',
+                  '☄️ آخرالزمانی و پساآخرالزمانی',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-right"
+                    data-multi="moods" data-val="${v}" data-selected="${state.moods.includes(v)}">
+                    <span class="text-xs font-extrabold text-white/95 leading-snug">${v}</span>
+                    ${checkIndicator(true)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 5: // Q6: Location & Story World (12 Options - Multi-select)
+            html = `
+              <div class="mb-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="rounded-md border border-neonGreen/40 bg-neonGreen/15 px-2.5 py-0.5 text-[11px] font-bold text-neonGreen">لوکیشن • ۱۲ گزینه</span>
+                  <span class="rounded-md border border-neonGreen/40 bg-neonGreen/10 px-2.5 py-0.5 text-[10px] font-bold text-neonGreen">چندانتخابی</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">۶. لوکیشن و دنیای داستان</h3>
+                <p class="text-xs text-white/55 mt-1">فضاهایی که می‌خوای سکانس‌های موزیک‌ویدئو در اون‌ها اتفاق بیفته.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${[
+                  '🌃 خیابان‌های شبانه و بارانی شهر',
+                  '🏟️ استادیوم یا کنسرت با جمعیت انبوه',
+                  '🏙️ پشت‌بام برج‌ها و ویوی شهر',
+                  '🏭 سوله متروکه و فضای صنعتی',
+                  '🏜️ کویر، بیابان و جاده خلوت',
+                  '🪐 فضا، ماه و سیارات ناشناخته',
+                  '🏰 عمارت لوکس / کلاب شبانه',
+                  '🚇 مترو، تونل و زیرزمین شهر',
+                  '🌲 جنگل مه‌آلود و کوهستان تاریک',
+                  '⚡ شهر سایبری و کوچه‌های نئونی',
+                  '💡 استودیوی تاریک با نورپردازی دراماتیک',
+                  '🏛️ دنیای فانتزی و معماری سوررئال',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-3 text-right"
+                    data-multi="locations" data-val="${v}" data-selected="${state.locations.includes(v)}">
+                    <span class="text-xs font-extrabold text-white/95 leading-snug">${v}</span>
+                    ${checkIndicator(true)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 6: // Q7: Color Palette & Lighting (Single-select with Swatches)
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonPink/50 bg-neonPink/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">کالرگریدینگ</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۷. پالت رنگی و نورپردازی</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${PALETTES.map((p) => {
+                  const dots = p.colors.map((c) => `<span class="h-4 w-4 rounded-full border border-white/30" style="background:${c};"></span>`).join('');
+                  return `
+                    <button type="button" class="quiz-opt flex items-center justify-between gap-3 rounded-xl px-3.5 py-3.5 text-right"
+                      data-single="colorPalette" data-val="${p.name}" data-selected="${state.colorPalette === p.name}">
+                      <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-1 shrink-0">${dots}</div>
+                        <span class="text-xs font-bold text-white/95">${p.name}</span>
+                      </div>
+                      ${checkIndicator(false)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+            break;
+
+          case 7: // Q8: Artist Presence
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">حضور آرتیست</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۸. نحوه حضور آرتیست در ویدئو</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  'حضور کامل با چهره واقعی خودم',
+                  'ترکیبی (چهره خودم + کاراکتر AI)',
+                  'ساخت کاراکتر کاملاً جدید',
+                  'بدون حضور آرتیست (فقط داستان و فضا)',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="artistPresence" data-val="${v}" data-selected="${state.artistPresence === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 8: // Q9: Lip-Sync
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonPink/50 bg-neonPink/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">اجرا و وکال</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۹. وضعیت لیپ‌سینک و اجرا</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  'لیپ‌سینک دقیق روی وکال/رپ',
+                  'فقط اجرا و حس‌وحال بدون لیپ‌سینک',
+                  'ترکیبی (لیپ‌سینک فقط در کورس/اوج ترک)',
+                  'بدون نیاز به لیپ‌سینک',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="lipSync" data-val="${v}" data-selected="${state.lipSync === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 9: // Q10: Editing Rhythm & Camera Movement
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">کارگردانی و تدوین</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۰. ریتم تدوین و حرکت دوربین</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  'تند و کات‌های ضرب‌آهنگی روی بیت',
+                  'سینمایی و اسلوموشن باوقار',
+                  'لرزش دوربین مستند (Handheld Raw)',
+                  'ترنزیشن‌های سوررئال و جادویی AI',
+                  'به تشخیص کارگردان',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="cameraRhythm" data-val="${v}" data-selected="${state.cameraRhythm === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 10: // Q11: Aspect Ratio
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonGreen/40 bg-neonGreen/15 px-2.5 py-0.5 text-[11px] font-bold text-neonGreen mb-2">فرمت پخش</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۱. ابعاد تصویر و پلتفرم پخش</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  { v: 'عمودی ۹:۱۶ (ریلز، تیک‌تاک، شورتس)', icon: '<span class="inline-block h-6 w-3.5 rounded-[3px] border-2 border-neonPink bg-neonPink/15"></span>' },
+                  { v: 'افقی ۱۶:۹ (یوتیوب و تلویزیون)', icon: '<span class="inline-block h-3.5 w-6 rounded-[3px] border-2 border-cobalt bg-cobalt/20"></span>' },
+                  { v: 'هر دو فرمت ۹:۱۶ و ۱۶:۹', icon: '<span class="inline-block h-5 w-5 rounded-[3px] border-2 border-neonGreen bg-neonGreen/15"></span>' },
+                ].map((item) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-4 text-right"
+                    data-single="aspectRatio" data-val="${item.v}" data-selected="${state.aspectRatio === item.v}">
+                    <div class="flex items-center gap-3">
+                      ${item.icon}
+                      <span class="text-xs sm:text-sm font-bold text-white/95">${item.v}</span>
+                    </div>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 11: // Q12: Audio & Lyrics Status
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">فایل صوتی</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۲. وضعیت فایل صوتی و تکست</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  'میکس و مستر کامل آماده است',
+                  'نسخه دمو آماده است',
+                  'فقط بیت آماده است',
+                  'فایل صوتی + تکست کامل آماده است',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="audioStatus" data-val="${v}" data-selected="${state.audioStatus === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 12: // Q13: Face Reference Photos
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonPink/50 bg-neonPink/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">دیتای چهره AI</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۳. وضعیت عکس‌های رفرنس چهره</h3>
+              </div>
+              <div class="space-y-2.5">
+                ${[
+                  '۳ تا ۵ عکس واضح و بدون فیلتر آماده دارم',
+                  'ظرف ۲۴ ساعت آینده می‌گیرم و می‌فرستم',
+                  'نیازی به چهره من در ویدئو نیست',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="facePhotos" data-val="${v}" data-selected="${state.facePhotos === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+            `;
+            break;
+
+          case 13: // Q14: Deadline & Release Schedule
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-cobalt/50 bg-cobalt/20 px-2.5 py-0.5 text-[11px] font-bold text-white mb-2">زمان‌بندی</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۴. ددلاین و زمان‌بندی پخش</h3>
+              </div>
+              <div class="space-y-2.5 mb-4">
+                ${[
+                  'فوری (۳ تا ۵ روز)',
+                  'استاندارد (۷ تا ۱۰ روز)',
+                  'بدون عجله (۲ تا ۳ هفته)',
+                  'تاریخ پخش مشخص دارم',
+                ].map((v) => `
+                  <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-right"
+                    data-single="deadline" data-val="${v}" data-selected="${state.deadline === v}">
+                    <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                    ${checkIndicator(false)}
+                  </button>
+                `).join('')}
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-white/75 mb-1.5">تاریخ دقیق پخش (اختیاری):</label>
+                <input type="text" id="inp-date" value="${esc(state.releaseDate)}" placeholder="مثلاً: ۲۵ بهمن / ۱۵ فوریه"
+                  class="studio-input w-full rounded-xl px-4 py-3 text-sm font-semibold placeholder-white/30" />
+              </div>
+            `;
+            break;
+
+          case 14: // Q15: Custom Idea, File Delivery & Collab Consent
+            html = `
+              <div class="mb-4">
+                <span class="inline-block rounded-md border border-neonGreen/40 bg-neonGreen/15 px-2.5 py-0.5 text-[11px] font-bold text-neonGreen mb-2">مرحله آخر 🏁</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">۱۵. ایده خاص، ارسال فایل و انتشار مشترک</h3>
+              </div>
+              <div class="space-y-5">
+                <div>
+                  <label class="block text-xs font-bold text-white/80 mb-1.5">توضیح ایده، داستان یا لینک رفرنس (اختیاری):</label>
+                  <textarea id="inp-idea" rows="2" placeholder="اگر داستان خاص یا لینک موزیک‌ویدئوی رفرنس دارید بنویسید..."
+                    class="studio-input w-full rounded-xl px-4 py-3 text-sm font-semibold placeholder-white/30 resize-y">${esc(state.ideaNotes)}</textarea>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold text-chromaCyan mb-2">نحوه ارسال فایل‌ها با کیفیت اصلی:</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    ${['تلگرام (Document)', 'گوگل درایو', 'ایمیل'].map((v) => `
+                      <button type="button" class="quiz-opt flex items-center justify-between gap-2 rounded-xl px-3.5 py-3 text-right"
+                        data-single="fileDelivery" data-val="${v}" data-selected="${state.fileDelivery === v}">
+                        <span class="text-xs font-bold text-white/95">${v}</span>
+                        ${checkIndicator(false)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold text-neonPink mb-2">رضایت انتشار مشترک (Collab) در پیج <span class="font-grotesk" dir="ltr">@mr18.aistudio</span>:</span>
+                  <div class="space-y-2">
+                    ${['بله، کاملاً موافقم', 'به شرط تایید نهایی', 'فقط در پیج خودم'].map((v) => `
+                      <button type="button" class="quiz-opt w-full flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-right"
+                        data-single="collabConsent" data-val="${v}" data-selected="${state.collabConsent === v}">
+                        <span class="text-xs sm:text-sm font-bold text-white/95">${v}</span>
+                        ${checkIndicator(false)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+            break;
+        }
+
+        questionCard.innerHTML = html;
+        bindStepEvents();
+      }
+
+      // Bind Interactive Controls Inside Current Step
+      function bindStepEvents() {
+        const inpArtist = document.getElementById('inp-artist');
+        if (inpArtist) inpArtist.addEventListener('input', (e) => { state.artistName = e.target.value; });
+
+        const inpIg = document.getElementById('inp-ig');
+        if (inpIg) inpIg.addEventListener('input', (e) => { state.instagramId = e.target.value.replace(/^@+/, ''); });
+
+        const inpTrack = document.getElementById('inp-track');
+        if (inpTrack) inpTrack.addEventListener('input', (e) => { state.trackName = e.target.value; });
+
+        const inpDate = document.getElementById('inp-date');
+        if (inpDate) inpDate.addEventListener('input', (e) => { state.releaseDate = e.target.value; });
+
+        const inpIdea = document.getElementById('inp-idea');
+        if (inpIdea) inpIdea.addEventListener('input', (e) => { state.ideaNotes = e.target.value; });
+
+        // Single-select options
+        questionCard.querySelectorAll('[data-single]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-single');
+            const val = btn.getAttribute('data-val');
+            state[key] = val;
+            questionCard.querySelectorAll(`[data-single="${key}"]`).forEach((b) => {
+              b.setAttribute('data-selected', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
+        // Multi-select options
+        questionCard.querySelectorAll('[data-multi]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-multi');
+            const val = btn.getAttribute('data-val');
+            const idx = state[key].indexOf(val);
+            if (idx === -1) {
+              state[key].push(val);
+              btn.setAttribute('data-selected', 'true');
+            } else {
+              state[key].splice(idx, 1);
+              btn.setAttribute('data-selected', 'false');
+            }
+          });
+        });
+      }
+
+      // Smart Persona & 3 Vibe Bars Calculation (Based on Q4, Q5, Q6)
+      function computeDirectorPersona() {
+        const scores = { underground: 0, cyber: 0, epic: 0, surreal: 0, neon: 0 };
+
+        // Q4 Visual Styles
+        state.visualStyles.forEach((s) => {
+          if (s.includes('Raw Street') || s.includes('VHS')) scores.underground += 3;
+          if (s.includes('سایبرپانک') || s.includes('3D') || s.includes('انیمه')) scores.cyber += 3;
+          if (s.includes('سینمایی') || s.includes('فانتزی')) scores.epic += 3;
+          if (s.includes('سوررئال') || s.includes('استاپ‌موشن') || s.includes('ترکیبی')) scores.surreal += 3;
+          if (s.includes('پاپ‌آرت') || s.includes('لوکس')) scores.neon += 3;
+        });
+
+        // Q5 Moods
+        state.moods.forEach((m) => {
+          if (m.includes('گنگ') || m.includes('تهاجمی') || m.includes('زیرزمینی')) scores.underground += 3;
+          if (m.includes('مرموز') || m.includes('آخرالزمانی')) scores.cyber += 2;
+          if (m.includes('حماسی') || m.includes('دراماتیک')) scores.epic += 3;
+          if (m.includes('رویایی') || m.includes('سایکدلیک')) scores.surreal += 3;
+          if (m.includes('لوکس') || m.includes('پارتی') || m.includes('طنز')) scores.neon += 3;
+        });
+
+        // Q6 Locations
+        state.locations.forEach((l) => {
+          if (l.includes('خیابان') || l.includes('سوله') || l.includes('مترو')) scores.underground += 2;
+          if (l.includes('سایبری') || l.includes('فضا')) scores.cyber += 3;
+          if (l.includes('استادیوم') || l.includes('کویر') || l.includes('جنگل')) scores.epic += 2;
+          if (l.includes('فانتزی') || l.includes('استودیوی تاریک')) scores.surreal += 2;
+          if (l.includes('عمارت') || l.includes('پشت‌بام')) scores.neon += 2;
+        });
+
+        let bestKey = 'cyber';
+        let bestScore = -1;
+        Object.keys(scores).forEach((k) => {
+          if (scores[k] > bestScore) {
+            bestScore = scores[k];
+            bestKey = k;
+          }
+        });
+
+        // 3 Dynamic Vibe Bars (80% - 98%)
+        const energy = Math.min(98, 82 + scores.underground * 2 + scores.neon * 2 + Math.min(4, state.moods.length));
+        const darkCharisma = Math.min(98, 84 + scores.underground * 2 + scores.epic * 2 + (state.colorPalette.includes('مشکی') ? 4 : 0));
+        const surrealCreativity = Math.min(98, 83 + scores.surreal * 3 + scores.cyber * 2 + Math.min(4, state.visualStyles.length));
+
+        // Clean Short Tags for Story Card
+        const cleanTag = (str) => str.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').replace(/\s*\(.*?\)\s*/g, '').trim();
+        const tags = [];
+        if (state.visualStyles[0]) tags.push(cleanTag(state.visualStyles[0]));
+        if (state.moods[0]) tags.push(cleanTag(state.moods[0]));
+        if (state.locations[0]) tags.push(cleanTag(state.locations[0]));
+        if (tags.length === 0) tags.push('سینمایی AI', 'دارک و مدرن', 'استودیو ۱۸');
+
+        return {
+          persona: PERSONAS[bestKey],
+          stats: [
+            { label: 'انرژی و آدرنالین', val: energy, color: '#FF3B8D' },
+            { label: 'تاریکی و کاریزما', val: darkCharisma, color: '#1A4BFF' },
+            { label: 'خلاقیت سوررئال', val: surrealCreativity, color: '#19E652' },
+          ],
+          tags,
+        };
+      }
+
+      // Build Complete 15-Question Persian Brief
+      function buildFullBrief() {
+        const d = '—';
+        const ig = state.instagramId.trim() ? '@' + state.instagramId.trim() : d;
+        const p = computedResult ? `${computedResult.persona.fa} (${computedResult.persona.en})` : d;
+
+        return [
+          '🎬 بریف پروژه موزیک‌ویدئو AI | Mr18AiStudio (@mr18.aistudio) 🎬',
+          `🏆 پرسونای کارگردانی: ${p}`,
+          '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+          `۱. آرتیست: ${state.artistName.trim() || d} | اینستاگرام: ${ig} | ترک: ${state.trackName.trim() || d}`,
+          `۲. ژانر موزیک: ${state.genres.length ? state.genres.join('، ') : d}`,
+          `۳. نوع پروژه و مدت‌زمان: ${state.projectType || d}`,
+          `۴. سبک بصری و اجرا: ${state.visualStyles.length ? state.visualStyles.join('، ') : d}`,
+          `۵. مود و اتمسفر کلی: ${state.moods.length ? state.moods.join('، ') : d}`,
+          `۶. لوکیشن و دنیای داستان: ${state.locations.length ? state.locations.join('، ') : d}`,
+          `۷. پالت رنگی و نورپردازی: ${state.colorPalette || d}`,
+          `۸. نحوه حضور آرتیست: ${state.artistPresence || d}`,
+          `۹. وضعیت لیپ‌سینک: ${state.lipSync || d}`,
+          `۱۰. ریتم تدوین و دوربین: ${state.cameraRhythm || d}`,
+          `۱۱. ابعاد تصویر و پخش: ${state.aspectRatio || d}`,
+          `۱۲. وضعیت فایل صوتی و تکست: ${state.audioStatus || d}`,
+          `۱۳. وضعیت عکس‌های رفرنس: ${state.facePhotos || d}`,
+          `۱۴. ددلاین پخش: ${state.deadline || d}${state.releaseDate.trim() ? ' (' + state.releaseDate.trim() + ')' : ''}`,
+          `۱۵. ایده/رفرنس: ${state.ideaNotes.trim() || d} | ارسال فایل: ${state.fileDelivery || d} | Collab: ${state.collabConsent || d}`,
+          '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+          'MR18AISTUDIO • @mr18.aistudio ⚡',
+        ].join('\n');
+      }
+
+      // Render Result Screen
+      function renderResults() {
+        computedResult = computeDirectorPersona();
+        const { persona, stats, tags } = computedResult;
+
+        document.getElementById('card-artist-name').textContent = state.artistName.trim() || 'آرتیست استودیو ۱۸';
+        document.getElementById('card-artist-ig').textContent = state.instagramId.trim() ? '@' + state.instagramId.trim() : '@mr18.aistudio';
+
+        document.getElementById('card-persona-en').textContent = persona.en;
+        document.getElementById('card-persona-fa').textContent = persona.fa;
+        document.getElementById('card-persona-desc').textContent = persona.desc;
+
+        document.getElementById('stat-v1').textContent = `${stats[0].val}%`;
+        document.getElementById('stat-b1').style.width = `${stats[0].val}%`;
+        document.getElementById('stat-v2').textContent = `${stats[1].val}%`;
+        document.getElementById('stat-b2').style.width = `${stats[1].val}%`;
+        document.getElementById('stat-v3').textContent = `${stats[2].val}%`;
+        document.getElementById('stat-b3').style.width = `${stats[2].val}%`;
+
+        document.getElementById('card-tags').innerHTML = tags
+          .map((t) => `<span class="rounded-lg border border-neonGreen/40 bg-neonGreen/10 px-2 py-0.5 text-[10px] font-bold text-white">#${t}</span>`)
+          .join('');
+
+        document.getElementById('brief-text-preview').textContent = buildFullBrief();
+      }
+
+      // High-Res 1080x1920 PNG Story Card Export via HTML5 Canvas
+      async function downloadStoryCardPNG() {
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          const canvas = document.getElementById('export-canvas');
+          const ctx = canvas.getContext('2d');
+          const W = 1080;
+          const H = 1920;
+
+          function roundRect(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+          }
+
+          // 1. Dark Obsidian Cinema Background
+          ctx.fillStyle = '#06070B';
+          ctx.fillRect(0, 0, W, H);
+
+          // Radial Glows (Cobalt, Neon Pink, Neon Green)
+          const g1 = ctx.createRadialGradient(180, 260, 40, 180, 260, 620);
+          g1.addColorStop(0, 'rgba(26, 75, 255, 0.42)');
+          g1.addColorStop(1, 'rgba(6, 7, 11, 0)');
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, W, H);
+
+          const g2 = ctx.createRadialGradient(900, 860, 40, 900, 860, 620);
+          g2.addColorStop(0, 'rgba(255, 59, 141, 0.35)');
+          g2.addColorStop(1, 'rgba(6, 7, 11, 0)');
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, W, H);
+
+          const g3 = ctx.createRadialGradient(540, 1720, 40, 540, 1720, 560);
+          g3.addColorStop(0, 'rgba(25, 230, 82, 0.24)');
+          g3.addColorStop(1, 'rgba(6, 7, 11, 0)');
+          ctx.fillStyle = g3;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle Outer Glass Frame
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          roundRect(36, 36, W - 72, H - 72, 48);
+          ctx.stroke();
+
+          // 2. Top Header
+          ctx.direction = 'ltr';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          roundRect(80, 90, 320, 62, 16);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#19E652';
+          ctx.font = '700 26px "Orbitron", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('AI MUSIC VIDEO', 240, 130);
+
+          ctx.textAlign = 'right';
+          ctx.font = '900 40px "Orbitron", sans-serif';
+          ctx.fillStyle = 'rgba(0, 229, 255, 0.7)';
+          ctx.fillText('Mr18AiStudio', W - 84, 136);
+          ctx.fillStyle = 'rgba(255, 59, 92, 0.7)';
+          ctx.fillText('Mr18AiStudio', W - 76, 136);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('Mr18AiStudio', W - 80, 136);
+
+          // 3. Center Chromatic "18" Emblem with Neon Green Slash
+          const cx = W / 2;
+          const cy = 320;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 118, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.fill();
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'center';
+          ctx.font = '900 102px "Orbitron", sans-serif';
+          ctx.fillStyle = 'rgba(0, 229, 255, 0.7)';
+          ctx.fillText('18', cx - 4, cy + 36);
+          ctx.fillStyle = 'rgba(255, 59, 92, 0.7)';
+          ctx.fillText('18', cx + 4, cy + 36);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText('18', cx, cy + 36);
+
+          // Neon Green Diagonal Slash
+          ctx.beginPath();
+          ctx.moveTo(cx - 78, cy + 66);
+          ctx.lineTo(cx + 78, cy - 66);
+          ctx.lineWidth = 10;
+          ctx.strokeStyle = '#19E652';
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // 4. Artist Name & Instagram
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 58px "Vazirmatn", sans-serif';
+          ctx.fillText((state.artistName.trim() || 'آرتیست استودیو ۱۸').slice(0, 24), cx, 520);
+
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#00E5FF';
+          ctx.font = '700 34px "Space Grotesk", sans-serif';
+          ctx.fillText(state.instagramId.trim() ? '@' + state.instagramId.trim() : '@mr18.aistudio', cx, 575);
+
+          // 5. Persona Glass Card
+          const { persona, stats, tags } = computedResult;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          roundRect(80, 635, W - 160, 340, 36);
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+          ctx.stroke();
+
+          // English Persona Pill
+          const pillGrad = ctx.createLinearGradient(cx - 220, 680, cx + 220, 680);
+          pillGrad.addColorStop(0, '#1A4BFF');
+          pillGrad.addColorStop(1, '#FF3B8D');
+          ctx.fillStyle = pillGrad;
+          roundRect(cx - 230, 675, 460, 56, 28);
+          ctx.fill();
+
+          ctx.direction = 'ltr';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 26px "Orbitron", sans-serif';
+          ctx.fillText(persona.en, cx, 712);
+
+          // Persian Persona Title
+          ctx.direction = 'rtl';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 66px "Vazirmatn", sans-serif';
+          ctx.fillText(persona.fa, cx, 818);
+
+          // Wrapped Persian Description
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+          ctx.font = '600 30px "Vazirmatn", sans-serif';
+          wrapRtlText(ctx, persona.desc, cx, 888, W - 260, 48);
+
+          // 6. 3 Dynamic Vibe Bars Card
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+          roundRect(80, 1025, W - 160, 360, 32);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.stroke();
+
+          stats.forEach((st, i) => {
+            const y = 1095 + i * 105;
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 30px "Vazirmatn", sans-serif';
+            ctx.fillText(st.label, W - 125, y);
+
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = st.color;
+            ctx.font = '700 32px "Space Grotesk", sans-serif';
+            ctx.fillText(`${st.val}%`, 125, y);
+
+            // Track
+            const tx = 125;
+            const tw = W - 250;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+            roundRect(tx, y + 22, tw, 24, 12);
+            ctx.fill();
+
+            // Fill
+            ctx.fillStyle = st.color;
+            roundRect(tx, y + 22, (tw * st.val) / 100, 24, 12);
+            ctx.fill();
+          });
+
+          // 7. Selected Tags Card
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+          roundRect(80, 1435, W - 160, 240, 32);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.stroke();
+
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+          ctx.font = '700 28px "Vazirmatn", sans-serif';
+          ctx.fillText('سبک بصری، مود و لوکیشن انتخابی:', W - 125, 1500);
+
+          ctx.font = '800 28px "Vazirmatn", sans-serif';
+          let rx = W - 125;
+          tags.forEach((t) => {
+            const lbl = `#${t}`;
+            const bw = ctx.measureText(lbl).width + 48;
+            const bx = rx - bw;
+            if (bx > 100) {
+              ctx.fillStyle = 'rgba(25, 230, 82, 0.14)';
+              roundRect(bx, 1545, bw, 64, 16);
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(25, 230, 82, 0.55)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.fillStyle = '#FFFFFF';
+              ctx.textAlign = 'center';
+              ctx.fillText(lbl, bx + bw / 2, 1588);
+              rx = bx - 20;
+            }
+          });
+
+          // 8. Bottom Branding Footer
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+          roundRect(80, 1735, W - 160, 100, 24);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.direction = 'ltr';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 32px "Space Grotesk", sans-serif';
+          ctx.fillText('MR18AISTUDIO  •  @mr18.aistudio', cx, 1796);
+
+          // Download PNG
+          const link = document.createElement('a');
+          link.download = 'mr18aistudio-music-video-card.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('کارت استوری ۱۰۸۰×۱۹۲۰ دانلود شد! 📸✨');
+        } catch (err) {
+          showToast('خطا در ساخت تصویر؛ لطفاً دوباره تلاش کنید.');
+        }
+      }
+
+      // Wrap RTL Text cleanly on Canvas
+      function wrapRtlText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        let curY = y;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && i > 0) {
+            ctx.fillText(line, x, curY);
+            line = words[i];
+            curY += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        if (line) ctx.fillText(line, x, curY);
+      }
+
+      // Navigation Handlers
+      btnStart.addEventListener('click', () => {
+        screenIntro.classList.add('hidden');
+        hud.classList.remove('hidden');
+        screenQuiz.classList.remove('hidden');
+        currentStep = 0;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (currentStep > 0) {
+          currentStep--;
+          renderStep();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (currentStep === 0) {
+          if (!state.artistName.trim()) {
+            showToast('لطفاً نام هنری آرتیست یا گروه را وارد کنید.');
+            return;
+          }
+          if (!state.instagramId.trim()) {
+            showToast('لطفاً آیدی اینستاگرام را وارد کنید.');
+            return;
+          }
+        }
+
+        if (currentStep < 14) {
+          currentStep++;
+          renderStep();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          hud.classList.add('hidden');
+          screenQuiz.classList.add('hidden');
+          screenLoading.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          setTimeout(() => {
+            document.getElementById('loading-bar').style.width = '100%';
+          }, 80);
+
+          setTimeout(() => {
+            screenLoading.classList.add('hidden');
+            renderResults();
+            screenResult.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }, 1150);
+        }
+      });
+
+      // Result Screen Actions
+      document.getElementById('btn-download-png').addEventListener('click', downloadStoryCardPNG);
+
+      document.getElementById('btn-copy-brief').addEventListener('click', () => {
+        const text = buildFullBrief();
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('بریف کامل کپی شد! آماده ارسال در دایرکت یا تلگرام ✅');
+        } catch (err) {
+          showToast('لطفاً متن بریف را به‌صورت دستی کپی کنید.');
+        }
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        Object.keys(state).forEach((k) => {
+          state[k] = Array.isArray(state[k]) ? [] : '';
+        });
+        currentStep = 0;
+        document.getElementById('loading-bar').style.width = '10%';
+        screenResult.classList.add('hidden');
+        screenIntro.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
